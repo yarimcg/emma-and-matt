@@ -32,9 +32,9 @@ input[type=text],input[type=tel],input[type=email],input[type=search],textarea,s
 .per [type=checkbox]{appearance:none;flex:none;width:32px;height:32px;margin:0;border:2px solid var(--btn);border-radius:9px;display:grid;place-items:center;cursor:pointer}
 .per :checked{background:var(--btn)}.per :checked::after{content:"";width:9px;height:16px;border:solid var(--on);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .per .ex{display:none;gap:10px;padding:0 0 16px 46px}.per:has(:checked) .ex{display:grid}
-.per details summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.per details summary::-webkit-details-marker{display:none}.per details[open] summary{text-decoration:none;min-height:30px}
-.per .ex{padding-bottom:6px;gap:4px}.per details{margin-top:-10px}.per input+details{margin-top:0}.per:has(:checked) label{min-height:52px}
+.per{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center}
+.per .dt{display:none;min-height:44px;padding:0;border:0;background:none;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.per:has(:checked) .dt{display:block}.per .dt[aria-expanded=true]{text-decoration:none}.per .ex{grid-column:1/-1;padding-bottom:14px}.per .ex:not(:has(input:not([hidden]))){padding:0}
 .f{display:block;margin-top:14px}.f>span{display:block;font-weight:600;margin-bottom:5px}
 .all{width:100%;margin:16px 0}
 #err{font-weight:600;margin:0 0 12px}
@@ -63,5 +63,5 @@ input[type=text],input[type=tel],input[type=email],input[type=search],textarea,s
 <h1>Emma and Matt</h1>
 <p>are getting married on Friday 9 April 2027<br>Growwild, Bowral</p>
 </header><section id="form" aria-live="polite"><div class="card"><p>Opening your invitation…</p></div></section></main>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>

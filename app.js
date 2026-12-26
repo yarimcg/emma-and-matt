@@ -49,9 +49,9 @@ function form() {
   const core = d.people.filter(p => !p.plus), one = core.length === 1;
   F.innerHTML = `<form class="card" id="rf" novalidate><h2>Hi ${E(d.greeting)}</h2>
   <p style="margin:8px 0 16px">${one ? 'We’ve ticked your name. Just send your RSVP if you’re coming.' : 'We’ve ticked everyone. Untick anyone who can’t come. One person can reply for all of you.'}${deadline()}</p>
-  ${d.people.map((p, i) => `<div class="per"><label><input type="checkbox" id="a${i}" data-i="${i}" ${p.coming === 'Yes' ? 'checked' : ''}><span>${p.plus ? 'Bringing a +1' : E(p.name)}</span></label>
+  ${d.people.map((p, i) => `<div class="per"><label><input type="checkbox" id="a${i}" data-i="${i}" ${p.coming === 'Yes' ? 'checked' : ''}><span>${p.plus ? 'Bringing a +1' : E(p.name)}</span></label><button type="button" class="dt" data-d="${i}" aria-expanded="${!!p.diet}" aria-controls="d${i}">Dietary needs</button>
     <div class="ex">${p.plus ? `<input type="text" maxlength="80" data-k="name" data-i="${i}" value="${E(p.name)}" placeholder="Their name, if you know it" aria-label="Name of your +1">` : ''}
-    <details ${p.diet ? 'open' : ''}><summary>${p.diet ? 'Dietary needs' : 'Add dietary needs'}</summary><input type="text" maxlength="200" data-k="diet" data-i="${i}" value="${E(p.diet)}" placeholder="e.g. vegetarian, no nuts" aria-label="Dietary needs for ${p.plus ? 'your +1' : E(p.name)}"></details></div></div>`).join('')}
+    <input type="text" id="d${i}" ${p.diet ? '' : 'hidden'} maxlength="200" data-k="diet" data-i="${i}" value="${E(p.diet)}" placeholder="Dietary needs, e.g. no nuts" aria-label="Dietary needs for ${p.plus ? 'your +1' : E(p.name)}"></div></div>`).join('')}
   <label class="f"><span>Mobile</span><input type="tel" maxlength="30" data-f="mobile" autocomplete="tel" value="${E(d.mobile)}"></label>
   <label class="f"><span>Email</span><input type="email" maxlength="120" data-f="email" autocomplete="email" value="${E(d.email)}"></label>
   <label class="f"><span>Message to Emma and Matt (optional)</span><textarea rows="2" maxlength="1000" data-f="message">${E(d.message)}</textarea></label>
@@ -93,6 +93,8 @@ async function send(allNo) {
 
 F.addEventListener('click', e => {
   const id = e.target.closest('button')?.id;
+  const o = e.target.closest('.dt');
+  if (o) { const x = $('d' + o.dataset.d); x.hidden = !x.hidden; o.setAttribute('aria-expanded', !x.hidden); if (!x.hidden) x.focus(); return; }
   if (id === 'retry') location.reload();
   if (id === 'change') form();
   if (id === 'none') send(true);
@@ -103,7 +105,6 @@ F.addEventListener('input', e => {
   else if (t.dataset.k) d.people[t.dataset.i][t.dataset.k] = t.value;
   else if (t.dataset.f) d[t.dataset.f] = t.value;
 });
-F.addEventListener('toggle', e => { if (e.target.open && document.activeElement === e.target.firstElementChild) e.target.querySelector('input').focus(); }, true);
 F.addEventListener('submit', e => {
   e.preventDefault();
   const core = d.people.filter(p => !p.plus);
