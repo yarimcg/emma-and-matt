@@ -3,12 +3,12 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const replay = /[?&]intro\b/.test(location.search); // add ?intro before the # to always see the envelope
 // Flowers around the envelope, reusing the drawings from the farm scene.
 function bouquet() {
-  const kinds = ['war', 'gum', 'fla', 'bel', 'wat', 'ban', 'bor', 'war', 'wat', 'fla', 'bor'];
+  const kinds = ['war', 'gum', 'fla', 'tea', 'wat', 'ban', 'gum', 'war', 'tea', 'fla', 'gum'];
   const one = (k, x, y, s, a, i) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><g class="sw" style="animation-delay:${-(i * 1.7) % 6}s"><use href="#${k}"/></g></g>`;
   let low = '', top = '';
   for (let i = 0; i < 27; i++) { const x = 20 + i * 54, d = Math.min(1, Math.abs(x - 720) / 480); low += one(kinds[i % 11], x, 190 - d * 80 + (i * 37 % 40), .8 + d * .3, (i * 29 % 17) - 8, i); }
   for (let i = 0; i < 20; i++) low += one(kinds[(i * 4 + 2) % 11], 30 + i * 74, 262 + (i * 23 % 26), .72, (i * 31 % 15) - 7, i);
-  [['gum', 0, 0, 1.1, 118], ['gum', 70, -30, 1, 150], ['wat', 34, 50, .9, 140], ['fla', 132, 34, .85, 165], ['bel', 20, 150, .8, 110], ['war', 64, 64, 1, 135], ['bor', 190, -20, .8, 170]].forEach((f, i) => top += one(...f, i));
+  [['gum', 0, 0, 1.1, 118], ['gum', 70, -30, 1, 150], ['wat', 34, 50, .9, 140], ['fla', 132, 34, .85, 165], ['tea', 20, 150, .8, 110], ['war', 64, 64, 1, 135], ['gum', 190, -20, .8, 170]].forEach((f, i) => top += one(...f, i));
   return `<svg class="bq" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${low}</svg><svg class="bt" viewBox="0 0 260 260" aria-hidden="true">${top}</svg><svg class="bt r" viewBox="0 0 260 260" aria-hidden="true">${top}</svg>`;
 }
 function envelope(names, key, force = replay) {
@@ -26,7 +26,7 @@ function envelope(names, key, force = replay) {
 }
 function petals(n) {
   if (calm) return;
-  const c = ['#e2738c', '#f4a7b0', '#fff6ea', '#f2b632', '#7fb08c'];
+  const c = ['#ffffff', '#dcebd3', '#f4f9f0', '#a9cf9c', '#7fb08c'];
   for (let i = 0; i < n; i++) {
     const p = document.createElement('i'); p.className = 'fall';
     p.style.cssText = `left:${Math.random() * 100}%;background:${c[i % 5]};--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg;--t:${3 + Math.random() * 3}s;animation-delay:${Math.random() * 1.2}s`;
