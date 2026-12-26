@@ -39,7 +39,9 @@ async function load() {
     if (r.error === 'not_found') return card('We can’t find this invitation', 'Check the link in your text message, or ask Emma or Matt to send it again.');
     if (r.error) throw new Error(r.error);
     fam = r;
-    if (fam.replied) thanks(); else { form(); envelope(fam.greeting, code); }
+    self.guestNames = fam.greeting;
+    if (fam.replied) thanks(); else form();
+    if (!fam.replied || replay) envelope(fam.greeting, code);
   } catch (e) {
     card('That didn’t load', 'Check your connection and try again.', '<button class="b p wide" id="retry" style="margin-top:16px">Try again</button>');
   }

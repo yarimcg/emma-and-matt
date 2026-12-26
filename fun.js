@@ -1,10 +1,21 @@
 // Envelope, hearts and petals.
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-function envelope(names, key) {
-  try { if (localStorage.getItem('opened-' + key)) return; } catch {}
+const replay = /[?&]intro\b/.test(location.search); // add ?intro before the # to always see the envelope
+// Flowers around the envelope, reusing the drawings from the farm scene.
+function bouquet() {
+  const kinds = ['pro', 'gum', 'fla', 'paw', 'wat', 'ban', 'gum', 'pro', 'wat', 'fla', 'paw'];
+  const one = (k, x, y, s, a, i) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><g class="sw" style="animation-delay:${-(i * 1.7) % 6}s"><use href="#${k}"/></g></g>`;
+  let low = '', top = '';
+  for (let i = 0; i < 27; i++) { const x = 20 + i * 54, d = Math.min(1, Math.abs(x - 720) / 480); low += one(kinds[i % 11], x, 190 - d * 80 + (i * 37 % 40), .8 + d * .3, (i * 29 % 17) - 8, i); }
+  for (let i = 0; i < 20; i++) low += one(kinds[(i * 4 + 2) % 11], 30 + i * 74, 262 + (i * 23 % 26), .72, (i * 31 % 15) - 7, i);
+  [['gum', 0, 0, 1.1, 118], ['gum', 70, -30, 1, 150], ['wat', 34, 50, .9, 140], ['fla', 132, 34, .85, 165], ['paw', 20, 150, .8, 110], ['pro', 64, 64, 1, 135], ['gum', 190, -20, .8, 170]].forEach((f, i) => top += one(...f, i));
+  return `<svg class="bq" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${low}</svg><svg class="bt" viewBox="0 0 260 260" aria-hidden="true">${top}</svg><svg class="bt r" viewBox="0 0 260 260" aria-hidden="true">${top}</svg>`;
+}
+function envelope(names, key, force = replay) {
+  try { if (!force && localStorage.getItem('opened-' + key)) return; } catch {}
   if (document.getElementById('env')) return;
   const d = document.createElement('div'); d.id = 'env';
-  d.innerHTML = '<button class="e" aria-label="Open your invitation"><span class="bk"></span><span class="cd">You’re invited</span><span class="fr"></span><span class="fl"></span><span class="to"></span><span class="se" aria-hidden="true">E&amp;M</span></button><p class="hint">Tap to open</p>';
+  d.innerHTML = bouquet() + '<button class="e" aria-label="Open your invitation"><span class="bk"></span><span class="cd">You’re invited</span><span class="fr"></span><span class="fl"></span><span class="to"></span><span class="se" aria-hidden="true">E&amp;M</span></button><p class="hint">Tap to open</p>';
   d.querySelector('.to').textContent = names;
   document.body.append(d); document.body.style.overflow = 'hidden'; d.querySelector('.e').focus({ preventScroll: true });
   d.addEventListener('click', () => {
@@ -22,6 +33,7 @@ function petals(n) {
     document.body.append(p); setTimeout(() => p.remove(), 7500);
   }
 }
+document.getElementById('again')?.addEventListener('click', () => { scrollTo(0, 0); envelope(self.guestNames || '', 'again', true); });
 {
   const b = document.getElementById('birds'), hearts = () => {
     if (calm) return;

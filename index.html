@@ -80,6 +80,8 @@ h2{font-family:"Abril Fatface","Bodoni Moda",Didot,serif!important;font-weight:4
 #way{background:#1d5237;color:#fff}#way p{max-width:60ch;margin-top:10px}#way .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#way .b{background:#fff;border-color:#fff;color:#143524}#way .b+.b{background:none;color:#fff}
 .cover #form,.cover .go{display:none}
 @media(min-width:900px){#inv{height:max(min(100svh,900px),59vw)}}
+#env .bq,#env .bt{position:absolute;pointer-events:none;overflow:visible}#env .bq{left:0;bottom:0;width:100%;height:clamp(210px,33svh,320px)}#env .bt{top:0;left:0;width:clamp(150px,24vw,300px)}#env .bt.r{left:auto;right:0;transform:scaleX(-1)}#env{align-content:center;padding-bottom:20svh;overflow:hidden}#env .e,#env .hint{z-index:1;position:relative}
+#again{margin-top:26px;background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:44px;font-size:16px;cursor:pointer}.cover #again{display:none}
 </style>
 </head><body>
 <script id="cv">// No personal code in the address: show the cover page.
@@ -99,8 +101,8 @@ if (!/^#[a-z0-9]{4,12}$/i.test(location.hash)) document.body.classList.add("cove
 <div><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 14Q50 34 70 14L92 32L80 50L74 44V88H26V44L20 50L8 32Z" fill="#c9476b"/><path d="M50 26V88" stroke="#8f2c49" stroke-width="4"/><g fill="#f2b632"><circle cx="56" cy="44" r="3"/><circle cx="56" cy="58" r="3"/><circle cx="56" cy="72" r="3"/></g></svg><p><b>A warm layer</b>It cools down quickly after dark.</p></div>
 <div><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 52a42 38 0 0 1 84 0q-10-9-21 0q-10-9-21 0q-10-9-21 0q-11-9-21 0Z" fill="#f2b632"/><path d="M50 10V80a9 9 0 0 1-18 0" fill="none" stroke="#1d5237" stroke-width="6" stroke-linecap="round"/><path d="M29 52Q34 24 50 14Q66 24 71 52" fill="none" stroke="#d8921a" stroke-width="3"/></svg><p><b>A little umbrella</b>There’s roughly a 1 in 3 chance of some rain.</p></div>
 </div></div></section>
-<section class="sec" id="way"><div class="w"><h2>Finding us</h2><p><b>Growwild Wildflower Farm</b><br>916 Old Hume Hwy, Alpine NSW, near Bowral</p><p>A family-run farm growing native wildflowers, about 3 km off the motorway. There’s parking on site.</p><div class="act"><a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=Growwild%20Wildflower%20Farm%2C%20916%20Old%20Hume%20Hwy%2C%20Alpine%20NSW" target="_blank" rel="noopener">Open in Maps</a><a class="b" href="https://www.growwild.com.au/gallery.html" target="_blank" rel="noopener">See the farm</a></div></div></section>
+<section class="sec" id="way"><div class="w"><h2>Finding us</h2><p><b>Growwild Wildflower Farm</b><br>916 Old Hume Hwy, Alpine NSW, near Bowral</p><p>A family-run farm growing native wildflowers, about 3 km off the motorway. There’s parking on site.</p><div class="act"><a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=Growwild%20Wildflower%20Farm%2C%20916%20Old%20Hume%20Hwy%2C%20Alpine%20NSW" target="_blank" rel="noopener">Open in Maps</a><a class="b" href="https://www.growwild.com.au/gallery.html" target="_blank" rel="noopener">See the farm</a></div><button id="again" type="button">Open the envelope again</button></div></section>
 </main>
-<script src="fun.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="fun.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body></html>
