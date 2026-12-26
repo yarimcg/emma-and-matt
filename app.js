@@ -29,13 +29,17 @@ async function get() {
 
 async function load() {
   code = location.hash.slice(1).trim().toLowerCase();
-  if (!/^[a-z0-9]{4,12}$/.test(code)) return card('Please use your own link', 'Open the link in the text message from Emma and Matt to reply.');
+  const cover = !/^[a-z0-9]{4,12}$/.test(code);
+  document.body.classList.toggle('cover', cover);
+  $('lead').textContent = cover ? 'The wedding of' : 'You’re invited to the wedding of';
+  if (cover) return;
   card('Opening your invitation…', 'This can take a few seconds.');
   try {
     const r = await get();
     if (r.error === 'not_found') return card('We can’t find this invitation', 'Check the link in your text message, or ask Emma or Matt to send it again.');
     if (r.error) throw new Error(r.error);
-    fam = r; fam.replied ? thanks() : form();
+    fam = r;
+    if (fam.replied) thanks(); else { form(); envelope(fam.greeting, code); }
   } catch (e) {
     card('That didn’t load', 'Check your connection and try again.', '<button class="b p wide" id="retry" style="margin-top:16px">Try again</button>');
   }
@@ -84,7 +88,7 @@ async function send(allNo) {
     // Sent as plain text so the browser needs no preflight request, which Apps Script can't answer.
     const r = await (await fetch(RSVP_API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ code, people, plus, mobile: d.mobile, email: d.email, message: d.message }) })).json();
     if (r.error) throw new Error(r.error);
-    fam = r; thanks(); $('ty').focus({ preventScroll: true }); F.scrollIntoView({ block: 'start' });
+    fam = r; thanks(); if (fam.people.some(p => p.coming === 'Yes')) petals(60); $('ty').focus({ preventScroll: true }); F.scrollIntoView({ block: 'start' });
   } catch (e) {
     btns.forEach(b => b.disabled = false); count();
     $('err').textContent = 'Your reply didn’t send. Please check your connection and try again.';
