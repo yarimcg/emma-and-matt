@@ -1,3 +1,6 @@
+// Web app address from Google Apps Script (Deploy > Manage deployments).
+const RSVP_API = 'https://script.google.com/macros/s/AKfycbwQgXhsyA2ImPWAICt4XE8T1j3SvBncNWBAYQofknyD1KtnQPxg2qHJHr7uI46kDNjt/exec';
+
 // Guest page. Each link ends in #code; the code fetches that family only.
 const $ = id => document.getElementById(id);
 const E = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -10,12 +13,26 @@ const card = (title, text, button = '') =>
 const deadline = () => fam.deadline ? ` Please reply by ${E(fam.deadline)}.` : '';
 const label = p => p.plus ? '+1' + (p.name ? ' ' + p.name : ' (name to come)') : p.name;
 
+// Google's script is sometimes slow to wake, so try up to three times before showing an error.
+async function get() {
+  for (let n = 1; ; n++) {
+    try {
+      const r = await (await fetch(RSVP_API + '?code=' + encodeURIComponent(code), { cache: 'no-store', credentials: 'omit' })).json();
+      if (r.error && r.error !== 'not_found') throw new Error(r.error);
+      return r;
+    } catch (e) {
+      if (n === 3) throw e;
+      await new Promise(ok => setTimeout(ok, n * 1200));
+    }
+  }
+}
+
 async function load() {
   code = location.hash.slice(1).trim().toLowerCase();
   if (!/^[a-z0-9]{4,12}$/.test(code)) return card('Please use your own link', 'Open the link in the text message from Emma and Matt to reply.');
   card('Opening your invitation…', 'This can take a few seconds.');
   try {
-    const r = await (await fetch(API + '?code=' + encodeURIComponent(code))).json();
+    const r = await get();
     if (r.error === 'not_found') return card('We can’t find this invitation', 'Check the link in your text message, or ask Emma or Matt to send it again.');
     if (r.error) throw new Error(r.error);
     fam = r; fam.replied ? thanks() : form();
@@ -65,7 +82,7 @@ async function send(allNo) {
   const plus = !allNo && x && x.coming === 'Yes' ? { name: x.name, diet: x.diet } : null;
   try {
     // Sent as plain text so the browser needs no preflight request, which Apps Script can't answer.
-    const r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ code, people, plus, mobile: d.mobile, email: d.email, message: d.message }) })).json();
+    const r = await (await fetch(RSVP_API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ code, people, plus, mobile: d.mobile, email: d.email, message: d.message }) })).json();
     if (r.error) throw new Error(r.error);
     fam = r; thanks(); $('ty').focus({ preventScroll: true }); F.scrollIntoView({ block: 'start' });
   } catch (e) {
@@ -76,7 +93,7 @@ async function send(allNo) {
 
 F.addEventListener('click', e => {
   const id = e.target.closest('button')?.id;
-  if (id === 'retry') load();
+  if (id === 'retry') location.reload();
   if (id === 'change') form();
   if (id === 'none') send(true);
 });
