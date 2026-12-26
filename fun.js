@@ -33,6 +33,7 @@ function petals(n) {
     document.body.append(p); setTimeout(() => p.remove(), 7500);
   }
 }
+document.querySelector('.go').addEventListener('click', () => document.getElementById('form').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }));
 document.getElementById('again')?.addEventListener('click', () => { scrollTo(0, 0); envelope(self.guestNames || '', 'again', true); });
 {
   const b = document.getElementById('birds'), hearts = () => {
