@@ -27,6 +27,14 @@ async function get() {
   }
 }
 
+// Emma and Matt's numbers and emails live in the Sheet's Settings tab and only arrive with a valid code.
+function contacts() {
+  const by = {};
+  (fam.contact || []).forEach(([k, v]) => { const [who, what] = String(k).split(' '); if (v) (by[who] ??= {})[what] = v; });
+  $('who').innerHTML = Object.entries(by).map(([n, c]) => `<p class="who"><b>${E(n)}</b>${c.mobile ? `<a href="tel:${E(c.mobile.replace(/[^+\d]/g, ''))}">${E(c.mobile)}</a>` : ''}${c.email ? `<a href="mailto:${E(c.email)}">${E(c.email)}</a>` : ''}</p>`).join('');
+  $('who').closest('details').hidden = !Object.keys(by).length;
+}
+
 async function load() {
   code = location.hash.slice(1).trim().toLowerCase();
   const cover = !/^[a-z0-9]{4,12}$/.test(code);
@@ -41,6 +49,7 @@ async function load() {
     if (r.error) throw new Error(r.error);
     fam = r;
     document.body.classList.add('invited'); // shows the questions and answers
+    contacts();
     self.guestNames = fam.greeting;
     if (fam.replied) thanks(); else form();
     if (!fam.replied || replay) envelope(fam.greeting, code);
