@@ -83,12 +83,14 @@ function count() {
   $('send').textContent = n ? `Send RSVP, ${n} coming` : 'Send RSVP';
 }
 
+const DAY = `<div class="day"><h3>For the day</h3><dl><dt>Arrive</dt><dd>3:30pm for a 4:00pm ceremony</dd><dt>Finish</dt><dd>Around 10:45pm</dd><dt>Wear</dt><dd>Cocktail attire, with shoes that suit grass</dd><dt>Bring</dt><dd>A jacket, as it cools to about 10°C at night</dd><dt>Parking</dt><dd>Limited on site, so please carpool if you can</dd></dl></div>`;
+
 function thanks() {
   const any = fam.people.some(p => p.coming === 'Yes');
   F.innerHTML = `<div class="card"><h2 tabindex="-1" id="ty">${any ? 'See you there!' : 'Thanks for letting us know'}</h2>
   <p style="margin-top:10px">Thanks ${E(fam.greeting)}, your reply is in.</p>
-  <ul class="res">${fam.people.map(p => `<li><span>${E(label(p))}${p.coming === 'Yes' && p.diet ? `<br><span class="soft sm">${E(p.diet)}</span>` : ''}</span><b>${p.coming === 'Yes' ? 'Coming' : 'Can’t come'}</b></li>`).join('')}</ul>
-  <button class="b wide" id="change">Change our reply</button><p class="soft sm" style="margin-top:12px">You can use the same link to make changes.</p></div>`;
+  <ul class="res">${fam.people.map(p => `<li><span>${E(label(p))}${p.coming === 'Yes' && p.diet ? `<br><span class="soft sm">${E(p.diet)}</span>` : ''}</span><b>${p.coming === 'Yes' ? 'Coming' : 'Can’t come'}</b></li>`).join('')}</ul>${any ? DAY : ''}
+  <button class="b wide" id="change" style="margin-top:22px">Change our reply</button><p class="soft sm" style="margin-top:12px">You can use the same link to make changes.</p></div>`;
 }
 
 async function send(allNo) {
