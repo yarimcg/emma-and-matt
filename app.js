@@ -31,6 +31,7 @@ async function load() {
   code = location.hash.slice(1).trim().toLowerCase();
   const cover = !/^[a-z0-9]{4,12}$/.test(code);
   document.body.classList.toggle('cover', cover);
+  document.body.classList.remove('invited');
   $('lead').textContent = cover ? 'The wedding of' : 'You’re invited to the wedding of';
   if (cover) return;
   card('Opening your invitation…', 'This can take a few seconds.');
@@ -39,6 +40,7 @@ async function load() {
     if (r.error === 'not_found') return card('We can’t find this invitation', 'Check the link in your text message, or ask Emma or Matt to send it again.');
     if (r.error) throw new Error(r.error);
     fam = r;
+    document.body.classList.add('invited'); // shows the questions and answers
     self.guestNames = fam.greeting;
     if (fam.replied) thanks(); else form();
     if (!fam.replied || replay) envelope(fam.greeting, code);
